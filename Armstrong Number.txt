@@ -1,0 +1,36 @@
+import java.util.Scanner;
+
+public class Solution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int N = sc.nextInt();
+
+        int temp = N;
+        int digits = 0;
+
+        // Count number of digits
+        while (temp > 0) {
+            digits++;
+            temp /= 10;
+        }
+
+        temp = N;
+        int sum = 0;
+
+        // Calculate Armstrong sum
+        while (temp > 0) {
+            int digit = temp % 10;
+            sum += Math.pow(digit, digits);
+            temp /= 10;
+        }
+
+        if (sum == N) {
+            System.out.println("Armstrong");
+        } else {
+            System.out.println("Not Armstrong");
+        }
+
+        sc.close();
+    }
+}
