@@ -1,0 +1,27 @@
+import java.util.Scanner;
+
+public class Solution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        long N = sc.nextLong();
+
+        long a = 0;
+        long b = 1;
+        long sum = 0;
+
+        while (a <= N) {
+            if (a % 2 == 0) {
+                sum += a;
+            }
+
+            long c = a + b;
+            a = b;
+            b = c;
+        }
+
+        System.out.println(sum);
+
+        sc.close();
+    }
+}
