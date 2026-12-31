@@ -1,0 +1,60 @@
+import java.util.Scanner;
+
+public class Solution {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int N = sc.nextInt();
+
+        // Calculate square
+        long square = (long) N * N;
+
+        // Calculate sum of digits of N
+        int temp = N;
+        int digitSum = 0;
+
+        while (temp > 0) {
+            digitSum += temp % 10;
+            temp /= 10;
+        }
+
+        // 1. Neon Number
+        temp = (int) square;
+        int squareSum = 0;
+
+        while (temp > 0) {
+            squareSum += temp % 10;
+            temp /= 10;
+        }
+
+        if (squareSum == N) {
+            System.out.println("Yes");
+        } else {
+            System.out.println("No");
+        }
+
+        // 2. Automorphic Number
+        long n = N;
+        long divisor = 1;
+
+        while (n > 0) {
+            divisor *= 10;
+            n /= 10;
+        }
+
+        if (square % divisor == N) {
+            System.out.println("Yes");
+        } else {
+            System.out.println("No");
+        }
+
+        // 3. Harshad Number
+        if (N % digitSum == 0) {
+            System.out.println("Yes");
+        } else {
+            System.out.println("No");
+        }
+
+        sc.close();
+    }
+}
